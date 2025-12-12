@@ -1,0 +1,70 @@
+{% load static %}
+<html>
+<head>
+    <title>My shop</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/pdf.css' %}">
+</head>
+<body>
+    <div class="page-header">
+        <h1>My Shop</h1>
+        <ul class="company-info">
+            <li><strong>My Shop</strong></li>
+            <li>123 Main Street</li>
+            <li>City, State 12345</li>
+            <li>contact@myshop.com</li>
+        </ul>
+    </div>
+    
+    <div class="invoice-info">
+        <h2>Invoice</h2>
+        <ul>
+            <li><span class="label">Invoice #:</span> {{ order.id }}</li>
+            <li><span class="label">Date:</span> {{ order.created|date:"M d, Y" }}</li>
+            <li><span class="label">Customer:</span> {{ order.first_name }} {{ order.last_name }}</li>
+        </ul>
+    </div>
+    
+    <div class="billing-info">
+        <h3>Billing Address</h3>
+        <ul>
+            <li>{{ order.first_name }} {{ order.last_name }}</li>
+            <li>{{ order.address }}</li>
+            <li>{{ order.postal_code }}, {{ order.city }}</li>
+        </ul>
+    </div>
+    
+    <div class="items">
+        <h3>Items Purchased</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>R${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>R${{ item.get_cost }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>Total</strong></td>
+                    <td><strong>R${{ order.get_total_cost }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Thank you for your business!</strong></p>
+    </div>
+</body>
+</html>

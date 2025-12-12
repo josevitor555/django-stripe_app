@@ -1,0 +1,14 @@
+{% extends "shop/base.html" %}
+
+{% block title %}
+Pedido Efetuado
+{% endblock %}
+
+{% block content %}
+<h1>Obrigado!</h1>
+<p>Seu pedido foi efetuado com sucesso.</p>
+<p>O número do seu pedido é <strong>{{ order.id }}</strong>.</p>
+<p>Um email de confirmação foi enviado para {{ order.email }}.</p>
+
+<p>Você pode acompanhar o status do seu pedido em sua conta.</p>
+{% endblock %}

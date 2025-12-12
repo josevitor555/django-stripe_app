@@ -1,0 +1,28 @@
+{% extends "shop/base.html" %}
+
+{% block title %}
+Checkout
+{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="order-info">
+    <h3>Seu Pedido</h3>
+    <ul>
+        {% for item in cart %}
+        <li>
+            {{ item.product.name }} x {{ item.quantity }}
+            <span>{{ item.total_price|floatformat:2 }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    <p>Total: {{ cart.get_total_price|floatformat:2 }}</p>
+</div>
+
+<form method="post" class="order-form">
+    {{ form.as_p }}
+    <p><input type="submit" value="Fazer Pedido"></p>
+    {% csrf_token %}
+</form>
+{% endblock %}
