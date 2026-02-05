@@ -30,7 +30,19 @@ def payment_process(request):
             'success_url': success_url,
             'cancel_url': cancel_url,
             'line_items': [],
+
+            # Card and Pix Payments
+            # 'payment_method_types': ['card', 'pix'],
+            
+            # Only Card payment
+            'payment_method_types': ['card'],
+
+            # Expiration Time = 24 Hours (1 Day)
+            # 'payment_method_options': {
+            #     'pix': {'expires_after_seconds': 86400}
+            # },
         }
+        
         # add order items to the Stripe checkout session
         for item in order.items.all():
             session_data['line_items'].append(
